@@ -1,17 +1,20 @@
 class Solution {
 public:
     int maxArea(vector<int>& h) {
-        int i = 0, j = h.size() - 1, totalWater = 0;
-        while(i < j){
-            int w = j - i;
-            if(h[i] < h[j]){
-                int water = w * h[i];
-                totalWater = max(totalWater , water);
-                i++;
-            }else {
-                int water = w * h[j];
-                totalWater = max(totalWater , water);
-                j--;
+        int r = h.size() - 1;
+        int l = 0;
+        int totalWater = 0;
+
+        while(r > l){
+           int w = r - l;
+            if(h[r] < h[l]){
+                int water = w * h[r];
+                totalWater = max(water , totalWater);
+                r--;
+            }else{
+                int water = w * h[l];
+                totalWater = max(totalWater , water );
+                l++;
             }
         }
         return totalWater ;
